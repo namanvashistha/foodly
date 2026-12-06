@@ -8,8 +8,9 @@ if(isset($_POST['update'])){
   for($i=0;$i<sizeof($item_name);$i++){
     if(empty($item_name[$i]) || empty($item_quan[$i]))
             continue;
-    $q="INSERT INTO donate(`restaurant`,`item_name`,`item_quan`,`phone`) VALUES ('$res','$item_name[$i]', '$item_quan[$i]','$ph');";
-    mysqli_query($con,$q);
+    $q=mysqli_prepare($con,"INSERT INTO donate(`restaurant`,`item_name`,`item_quan`,`phone`) VALUES (?,?,?,?)");
+    mysqli_stmt_bind_param($q,"ssss",$res,$item_name[$i],$item_quan[$i],$ph);
+    mysqli_stmt_execute($q);
   }
   header('location:food_donation.php');
 }
